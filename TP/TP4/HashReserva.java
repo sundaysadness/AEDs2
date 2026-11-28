@@ -268,7 +268,7 @@ class HashReserva
         {
             boolean c = true;
             //percorrer reserva
-            for(int i = tamTab; i < tamTab + qtdReserva - 1 & c; i++)
+            for(int i = tamTab; i < tamTab + qtdReserva - 1 && c; i++)
             {
                 if(modelo.equals(tabela[i].getModelo()))
                 {
