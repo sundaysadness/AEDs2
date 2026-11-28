@@ -289,7 +289,7 @@ public class InsercaoParcial
 
         insercaoMarca(selecionados, n, 10);
 
-        for(int i = 0; i < n; i++) 
+        for(int i = 0; i < 10; i++) 
         {
             System.out.println(selecionados[i].format());
         }
