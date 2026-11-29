@@ -3,6 +3,8 @@
 #include <stdbool.h>
 #include <string.h>
 
+//hash reserva
+
 typedef struct 
 TabelaHashReserva
 {
@@ -38,14 +40,6 @@ int hash(TabelaHashReserva *h, char chave[])
     //calcular hash
     return soma % h->m;
 }
-
-/*
-bool isLivre(TabelaHashReserva *h, int pos)
-{
-    if(h->tabela[pos] == NULL){ return true; }
-    else{ return false; }
-}
-*/
 
 char *copia(char chave[])
 {
