@@ -1,0 +1,91 @@
+1. TRIE com vetor de 256 posições
+class No {
+    char elemento;
+    No[] prox;
+    boolean fim;
+    final int TAM = 256;
+
+    No() {
+        this(' ');
+    }
+
+    No(char elemento) {
+        this.elemento = elemento;
+        prox = new No[TAM];
+        fim = false;
+    }
+}
+
+No atual = raiz;
+
+for (int i = 0; i < palavra.length(); i++) {
+    char c = palavra.charAt(i);
+
+    if (atual.prox[c] == null) {
+        return false;
+    }
+
+    atual = atual.prox[c];
+}
+
+return atual.fim;
+
+
+2. TRIE com vetor de 26 posições
+class NoTrie {
+    NoTrie[] filhos;
+    int frequencia;
+
+    public NoTrie() {
+        this.filhos = new NoTrie[26];
+        this.frequencia = 0;
+    }
+}
+
+NoTrie atual = raiz;
+
+for (int i = 0; i < palavra.length(); i++) {
+    int pos = palavra.charAt(i) - 'a';
+
+    if (atual.filhos[pos] == null) {
+        return false;
+    }
+
+    atual = atual.filhos[pos];
+}
+
+
+3. TRIE com lista de filhos (Celula)
+class No {
+    char elemento;
+    Celula primeiro;
+    Celula ultimo;
+    boolean fimPalavra;
+}
+
+class Celula {
+    char elemento;
+    Celula prox;
+    No no;
+}
+
+No atual = raiz;
+
+for (int i = 0; i < palavra.length(); i++) {
+
+    char procurado = palavra.charAt(i);
+
+    Celula c = atual.primeiro;
+
+    while (c != null && c.elemento != procurado) {
+        c = c.prox;
+    }
+
+    if (c == null) {
+        return false;
+    }
+
+    atual = c.no;
+}
+
+return atual.fimPalavra;
