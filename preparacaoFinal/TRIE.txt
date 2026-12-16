@@ -16,19 +16,19 @@ class No {
     }
 }
 
-No atual = raiz;
+No no = raiz;
 
 for (int i = 0; i < palavra.length(); i++) {
     char c = palavra.charAt(i);
 
-    if (atual.prox[c] == null) {
+    if (no.prox[c] == null) {
         return false;
     }
 
-    atual = atual.prox[c];
+    no = no.prox[c];
 }
 
-return atual.fim;
+return no.fim;
 
 
 2. TRIE com vetor de 26 posições
